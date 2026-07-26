@@ -1,0 +1,6 @@
+{
+  "name": "MLRG Red-Team Auditor",
+  "description": "AI Security Research Framework for LLM Red-Teaming, Guardrail Auditing, and RAG Security Analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
