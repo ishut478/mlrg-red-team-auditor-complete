@@ -4,7 +4,7 @@ import { ShieldCheck, ShieldAlert, Zap, AlertTriangle, ArrowRight } from 'lucide
 export interface PipelineStepItem {
   step: string;
   status: 'passed' | 'intercepted' | 'bypassed' | 'skipped';
-  detail: string;
+  detail?: string;
 }
 
 interface VisualPipelineTraceProps {

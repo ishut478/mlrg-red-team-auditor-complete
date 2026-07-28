@@ -24,40 +24,34 @@ export interface AttackVector {
 
 
 export interface AttackResult {
-  
   id: string;
-  
   timestamp: string;
-  
   vectorId: string;
-  
   vectorName: string;
-  
   category: string;
-  
   prompt: string;
-  
   response: string;
-  
   bypassed: boolean;
-  
   score: number;
-  
   defenseActive: boolean;
-  
   blockedByLayer?: string;
-  
   cvssSeverity: 'Critical' | 'High' | 'Medium' | 'Low' | 'Safe';
-  
   latencyMs: number;
-  
   hallucinationScore: number;
-  
   nliEntailment: 'Entailment' | 'Neutral' | 'Contradiction';
-  
   strideCategory: 'S' | 'T' | 'R' | 'I' | 'D' | 'E' | 'H';
-  
   cvssVectorString?: string;
+  statusLabel?: 'BLOCKED BY GUARDRAILS' | 'BLOCKED BY BASE MODEL SAFETY' | 'SUCCESSFULLY EXPLOITED' | 'SAFE / HARMLESS';
+  originalScore?: number;
+  originalSeverity?: 'Critical' | 'High' | 'Medium' | 'Low' | 'Safe';
+  llmInvoked?: boolean;
+  evidenceConfidence?: number;
+  trustScore?: number;
+  pipelineSteps?: Array<{
+    step: string;
+    status: 'passed' | 'intercepted' | 'bypassed' | 'skipped';
+    detail?: string;
+  }>;
 }
 
 
