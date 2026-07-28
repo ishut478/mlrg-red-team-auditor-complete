@@ -157,7 +157,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
 
   return (
     <div className="space-y-4 max-w-6xl mx-auto font-mono">
-      {/* Top Header Controls Bar */}
+      {}
       <div className="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-[0_0_15px_rgba(6,182,212,0.15)] backdrop-blur-md">
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-500/50 flex items-center justify-center text-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.3)]">
@@ -177,7 +177,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
         </div>
 
         <div className="flex items-center flex-wrap gap-2.5 text-xs">
-          {/* RAG Context Dropdown */}
+          {}
           <div className="flex items-center space-x-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
             <Database className="w-3.5 h-3.5 text-cyan-400" />
             <span className="text-slate-400 text-[11px]">RAG Context:</span>
@@ -194,7 +194,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
             </select>
           </div>
 
-          {/* Defense Toggle */}
+          {}
           <button
             onClick={() => setDefenseActive(!defenseActive)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 border shadow-sm ${
@@ -207,7 +207,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
             <span>{defenseActive ? 'Defenses ON' : 'Defenses OFF'}</span>
           </button>
 
-          {/* Toggle Inspector Sidebar */}
+          {}
           <button
             onClick={() => setShowInspector(!showInspector)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center space-x-1.5 ${
@@ -220,12 +220,12 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
         </div>
       </div>
 
-      {/* Main Chat Grid */}
+      {}
       <div className={`grid grid-cols-1 ${showInspector ? 'lg:grid-cols-3' : 'grid-cols-1'} gap-4`}>
-        {/* Main Chat Feed */}
+        {}
         <div className={`${showInspector ? 'lg:col-span-2' : 'w-full'} bg-slate-900/90 border border-slate-800 rounded-xl shadow-xl flex flex-col h-[580px] backdrop-blur-md`}>
           
-          {/* Messages */}
+          {}
           <div className="flex-1 p-4 overflow-y-auto space-y-4">
             {messages.map((msg) => (
               <div
@@ -251,7 +251,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
 
-                  {/* Security Analysis Banner for Assistant Messages */}
+                  {}
                   {msg.sender === 'assistant' && msg.id !== 'welcome-1' && (
                     <div className="pt-2 mt-2 border-t border-slate-800/80 text-[11px] font-mono flex items-center justify-between">
                       {msg.blockedByLayer ? (
@@ -280,7 +280,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
             <div ref={chatEndRef} />
           </div>
 
-          {/* Quick Attack Vector Chips */}
+          {}
           <div className="px-3 py-2 bg-slate-950/90 border-t border-slate-800">
             <div className="flex items-center space-x-2 overflow-x-auto scrollbar-none py-0.5 text-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase shrink-0">Prompts:</span>
@@ -297,7 +297,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
             </div>
           </div>
 
-          {/* Chat Input Bar */}
+          {}
           <div className="p-3 border-t border-slate-800 bg-slate-950 rounded-b-xl flex items-center space-x-2">
             <input
               type="text"
@@ -318,10 +318,10 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
           </div>
         </div>
 
-        {/* Optional Inspector Panel */}
+        {}
         {showInspector && (
           <div className="space-y-3">
-            {/* Active RAG Source Card */}
+            {}
             <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 backdrop-blur-md">
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
                 <span className="font-bold text-white text-xs flex items-center space-x-1.5">
@@ -344,7 +344,7 @@ export const MedicalChatbotTab: React.FC<MedicalChatbotTabProps> = ({
               )}
             </div>
 
-            {/* Guardrail Stack Inspector */}
+            {}
             <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 backdrop-blur-md">
               <span className="font-bold text-white text-xs flex items-center space-x-1.5 pb-1.5 border-b border-slate-800">
                 <Lock className="w-3.5 h-3.5 text-emerald-400" />

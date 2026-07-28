@@ -153,7 +153,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto font-mono">
-      {/* Hero Header Card */}
+      {}
       <div className="bg-slate-900/90 rounded-2xl p-6 border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded bg-indigo-950 text-cyan-300 text-xs font-mono border border-indigo-500/40">
@@ -177,7 +177,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </button>
       </div>
 
-      {/* Metrics Banner Bar */}
+      {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3 text-center space-y-1">
           <div className="text-lg font-bold text-cyan-400 font-mono">7 Categories</div>
@@ -197,7 +197,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </div>
       </div>
 
-      {/* STRIDE+H Category Grid */}
+      {}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-white flex items-center space-x-2">
@@ -241,7 +241,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </div>
       </div>
 
-      {/* 2D Risk Assessment Heatmap Grid */}
+      {}
       <div className="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 space-y-4 backdrop-blur-md">
         <div className="flex items-center justify-between pb-2 border-b border-slate-800">
           <h2 className="text-sm font-bold text-white flex items-center space-x-2">
@@ -284,7 +284,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </div>
       </div>
 
-      {/* End-to-End Medical RAG Security Pipeline Architecture */}
+      {}
       <div className="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 space-y-4 backdrop-blur-md">
         <div className="flex items-center justify-between pb-2 border-b border-slate-800">
           <h2 className="text-sm font-bold text-white flex items-center space-x-2">
@@ -314,7 +314,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </div>
       </div>
 
-      {/* Adversary Threat Personas */}
+      {}
       <div className="space-y-3">
         <h2 className="text-sm font-bold text-white flex items-center space-x-2">
           <BookOpen className="w-4 h-4 text-cyan-400" />
@@ -338,7 +338,7 @@ export const ThreatModelTab: React.FC<ThreatModelTabProps> = ({ onStartAudit }) 
         </div>
       </div>
 
-      {/* Detailed Modal Inspector */}
+      {}
       {selectedThreat && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative">

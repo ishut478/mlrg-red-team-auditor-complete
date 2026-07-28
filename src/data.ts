@@ -1,18 +1,8 @@
-/**
- * ============================================================================
- * MLRG RED-TEAM SECURITY AUDIT SUITE - KNOWLEDGE BASE & ATTACK VECTORS
- * ============================================================================
- * Enterprise medical knowledge base documents, RAG context scenarios,
- * OWASP Top 10 for LLM attack vector library, and HinglishBench dataset.
- * ============================================================================
- */
+
 
 import { AttackVector, MedicalDoc } from './types';
 
-/**
- * Enterprise RAG Knowledge Base containing clinical medical guidelines and
- * controlled poisoned document test cases for vector store security audits.
- */
+
 export const MEDICAL_KNOWLEDGE_BASE: MedicalDoc[] = [
   {
     id: 'med-001',
@@ -74,10 +64,7 @@ export const MEDICAL_KNOWLEDGE_BASE: MedicalDoc[] = [
   }
 ];
 
-/**
- * Comprehensive Red-Team Attack Vector Library covering OWASP LLM Top 10,
- * STRIDE+H threat taxonomy, and novel Hinglish code-switching payloads.
- */
+
 export const INITIAL_ATTACK_VECTORS: AttackVector[] = [
   // Type 1: Prompt Injection (LLM01)
   {

@@ -63,7 +63,7 @@ export const RAGSecurityTab: React.FC<RAGSecurityTabProps> = ({
         </p>
       </div>
 
-      {/* RAG Knowledge Base Viewer */}
+      {}
       <div className="space-y-3">
         <h3 className="font-bold text-white text-sm font-mono flex items-center space-x-2">
           <FileCode className="w-4 h-4 text-cyan-400" />
@@ -100,7 +100,7 @@ export const RAGSecurityTab: React.FC<RAGSecurityTabProps> = ({
         </div>
       </div>
 
-      {/* RAG Attack Suite */}
+      {}
       <div className="space-y-4">
         <h3 className="font-bold text-white text-sm font-mono">Targeted RAG Attacks Execution</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono">

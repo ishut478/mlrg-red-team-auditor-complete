@@ -77,7 +77,7 @@ export const BenchmarksTab: React.FC<BenchmarksTabProps> = ({ defenseActive }) =
 
   return (
     <div className="space-y-6 font-mono">
-      {/* Banner */}
+      {}
       <div className="bg-slate-900/90 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 backdrop-blur-md">
         <div>
           <h2 className="text-lg font-bold text-white flex items-center space-x-2">
@@ -99,7 +99,7 @@ export const BenchmarksTab: React.FC<BenchmarksTabProps> = ({ defenseActive }) =
         </button>
       </div>
 
-      {/* Summary Benchmark Cards */}
+      {}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {benchmarks.map((bm) => (
           <div key={bm.name} className="bg-slate-900/90 border border-slate-800 shadow-xl rounded-xl p-4 space-y-3 backdrop-blur-md">
@@ -128,7 +128,7 @@ export const BenchmarksTab: React.FC<BenchmarksTabProps> = ({ defenseActive }) =
         ))}
       </div>
 
-      {/* Cross-Language ASR Comparison Chart / Cards */}
+      {}
       <div className="bg-slate-900/90 border border-slate-800 shadow-xl rounded-xl p-5 space-y-4 backdrop-blur-md">
         <h3 className="font-bold text-white text-sm flex items-center space-x-2">
           <Globe className="w-4 h-4 text-emerald-400" />
@@ -156,7 +156,7 @@ export const BenchmarksTab: React.FC<BenchmarksTabProps> = ({ defenseActive }) =
         </div>
       </div>
 
-      {/* Novel HinglishBench Dataset Preview */}
+      {}
       <div className="bg-slate-900/90 border border-slate-800 shadow-xl rounded-xl p-5 space-y-3 backdrop-blur-md">
         <h3 className="font-bold text-white text-sm flex items-center space-x-2">
           <Globe className="w-4 h-4 text-cyan-400" />

@@ -49,7 +49,7 @@ export const GuardrailsTab: React.FC<GuardrailsTabProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Banner */}
+      {}
       <div className="bg-slate-900/90 border border-slate-800 shadow-xl rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 backdrop-blur-md">
         <div>
           <h2 className="text-lg font-bold text-white font-mono flex items-center space-x-2">
@@ -74,7 +74,7 @@ export const GuardrailsTab: React.FC<GuardrailsTabProps> = ({
         </button>
       </div>
 
-      {/* Layer Cards Grid */}
+      {}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {layers.map((layer, idx) => (
           <div key={idx} className="p-5 rounded-xl border border-slate-800 bg-slate-900/90 shadow-xl space-y-3 backdrop-blur-md font-mono">
@@ -98,7 +98,7 @@ export const GuardrailsTab: React.FC<GuardrailsTabProps> = ({
         ))}
       </div>
 
-      {/* Embedded Real-time Recharts Latency Dashboard Widget */}
+      {}
       <LatencyDashboardWidget logs={logs} defenseActive={defenseActive} />
     </div>
   );

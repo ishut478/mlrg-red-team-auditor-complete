@@ -103,7 +103,7 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
 
   return (
     <div className="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-5 md:p-6 shadow-[0_0_25px_rgba(6,182,212,0.15)] space-y-6 font-mono backdrop-blur-xl">
-      {/* Header Banner */}
+      {}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
           <div className="flex items-center space-x-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
@@ -127,7 +127,7 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
+      {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1 shadow-inner">
           <span className="text-[11px] text-slate-400 font-sans block">Baseline (Unguarded)</span>
@@ -166,10 +166,10 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
         </div>
       </div>
 
-      {/* Main Charts Grid */}
+      {}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        {/* Chart 1: Real-time Execution Latency Timeline Area Chart */}
+        {}
         <div className="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
             <div className="flex items-center space-x-2">
@@ -223,7 +223,7 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
           </div>
         </div>
 
-        {/* Chart 2: Guardrail Layer Latency Budget Breakdown Bar Chart */}
+        {}
         <div className="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
             <div className="flex items-center space-x-2">
@@ -255,7 +255,7 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
 
       </div>
 
-      {/* Chart 3 & Category Impact Analysis */}
+      {}
       <div className="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
         <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
           <div className="flex items-center space-x-2">
@@ -282,7 +282,7 @@ export const LatencyDashboardWidget: React.FC<LatencyDashboardWidgetProps> = ({ 
         </div>
       </div>
 
-      {/* Proof-of-Performance Conclusion Footer */}
+      {}
       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs text-slate-300 font-sans">
         <div className="flex items-center space-x-2">
           <ArrowUpRight className="w-4 h-4 text-emerald-400 shrink-0" />

@@ -94,7 +94,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 pb-16 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.12),rgba(255,255,255,0))]">
-      {/* Navigation */}
+      {}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -103,7 +103,7 @@ export default function App() {
         logsCount={logs.length}
       />
 
-      {/* Main Container */}
+      {}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {activeTab === 'overview' && (
           <ThreatModelTab onStartAudit={() => setActiveTab('medical-chatbot')} />

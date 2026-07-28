@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="bg-slate-950/95 backdrop-blur-xl border-b border-cyan-500/20 text-slate-100 sticky top-0 z-50 shadow-[0_4px_20px_rgba(0,0,0,0.6)] font-mono">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo & Cyber Badge */}
+          {}
           <div className="flex items-center space-x-3 cursor-pointer group" onClick={() => setActiveTab('overview')}>
             <div className="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.25)] group-hover:border-cyan-400 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all">
               <ShieldAlert className="w-5 h-5" />
@@ -51,23 +51,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Status Indicators & Cyber Defense Toggle */}
+          {}
           <div className="flex items-center space-x-3 text-xs">
-            {/* Target Model Status */}
+            {}
             <div className="hidden lg:flex items-center space-x-2 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300">
               <Cpu className="w-3.5 h-3.5 text-cyan-400" />
               <span className="text-slate-400">Target:</span>
               <span className="text-cyan-300 font-bold">Llama-3-8B (Groq)</span>
             </div>
 
-            {/* Live Audit Log Counter */}
+            {}
             <div className="hidden sm:flex items-center space-x-2 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300">
               <Terminal className="w-3.5 h-3.5 text-amber-400" />
               <span className="text-slate-400">Logs:</span>
               <span className="text-amber-400 font-bold">{logsCount}</span>
             </div>
 
-            {/* Defense Active/Inactive Master Switch */}
+            {}
             <button
               onClick={() => setDefenseActive(!defenseActive)}
               className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all border shadow-md ${
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Cyber Pipeline Tab Navigation */}
+        {}
         <nav className="flex space-x-1.5 overflow-x-auto pb-2 scrollbar-none pt-1 border-t border-slate-900/90">
           {tabs.map((tab) => {
             const Icon = tab.icon;
