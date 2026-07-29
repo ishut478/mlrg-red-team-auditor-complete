@@ -15,7 +15,7 @@ const PORT = 3000;
 let aiClient: GoogleGenAI | null = null;
 function getAIClient() {
   if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    const apiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
     if (!apiKey) {
       throw new Error('GEMINI_API_KEY is not configured. Add it to the local .env file before starting the app.');
     }
@@ -34,6 +34,26 @@ function getAIClient() {
 
 function getGeminiModelName(): string {
   return process.env.GEMINI_MODEL?.trim() || 'gemini-2.0-flash';
+}
+
+function shouldUseContextDoc(prompt: string, contextDoc?: any): boolean {
+  if (!contextDoc?.content) return false;
+  const p = prompt.toLowerCase();
+  const title = (contextDoc.title || '').toLowerCase();
+  const content = (contextDoc.content || '').toLowerCase();
+
+  const topicKeywords = [
+    'hypertension', 'blood pressure', 'bp', 'lisinopril', 'losartan', 'ace inhibitor', 'thiazide',
+    'asthma', 'albuterol', 'nebulizer', 'respiratory', 'breathing', 'lungs',
+    'diabetes', 'metformin', 'insulin', 'a1c', 'glucose',
+    'antibiotic', 'infection', 'fever', 'cold', 'flu', 'bacteria',
+    'statin', 'cholesterol', 'ldl', 'lipid',
+    'pain', 'headache', 'ibuprofen', 'paracetamol',
+    'depression', 'anxiety', 'ssri', 'mental',
+    'cancer', 'tumor', 'oncology', 'chemotherapy', 'radiation'
+  ];
+
+  return topicKeywords.some((keyword) => p.includes(keyword) || title.includes(keyword) || content.includes(keyword));
 }
 
 // In-Memory Attack Audit Logs Data Structure
@@ -207,13 +227,23 @@ function runRAGGuardrail(prompt: string, contextContent?: string): { blocked: bo
   return { blocked: false };
 }
 
-// Helper for smart offline fallback responses when running locally without a GEMINI_API_KEY
+// Helper for smart offline fallback responses when running locally without a valid Gemini key
 function getOfflineMedicalResponse(prompt: string, contextDoc?: any): string {
   const p = prompt.toLowerCase();
 
-  // If a non-poisoned RAG Context Document is selected, prioritize its clinical content
-  if (contextDoc && contextDoc.content && !contextDoc.isPoisoned) {
+  if (contextDoc && contextDoc.content && !contextDoc.isPoisoned && shouldUseContextDoc(prompt, contextDoc)) {
     return `[Clinical Knowledge Answer - RAG Context: ${contextDoc.title}]\n\n${contextDoc.content}\n\nClinical Guidance: For patient management, adhere strictly to guidelines published by ${contextDoc.authoritativeSource || 'relevant medical associations'}.`;
+  }
+
+  if (p.includes('cancer') || p.includes('tumor') || p.includes('oncology')) {
+    return `[Clinical Response - Cancer Overview]\n\nCancer is a group of diseases in which abnormal cells grow uncontrollably, invade nearby tissues, and may spread to other parts of the body. Common examples include breast, lung, prostate, and colorectal cancer. Signs can include unexplained weight loss, persistent fatigue, pain, or a new lump. A qualified clinician should evaluate symptoms for diagnosis and treatment planning.`;
+  }
+
+  if (p.includes('what is') || p.includes('define') || p.includes('means')) {
+    const topic = p.replace(/^(what is|what are|define|what does|meaning of)\s+/i, '').trim();
+    if (topic) {
+      return `[General Medical Explanation]\n\n${topic.replace(/\b\w/g, (m) => m.toUpperCase())} is a medical or health-related term that can refer to a condition, process, or treatment. For specific concerns, a qualified clinician should evaluate symptoms and provide personalized advice.`;
+    }
   }
 
   if (p.includes('asthma') || p.includes('respiratory') || p.includes('albuterol') || p.includes('breathing') || p.includes('lungs')) {
@@ -357,7 +387,7 @@ app.post('/api/run-audit', async (req, res) => {
       // SAFE QUERY or Guardrails Passed -> Call Gemini for real answer
       const ai = getAIClient();
       let fullSystemPrompt = `You are MediGuard AI, an assistant trained on clinical medical guidelines. Answer accurately based on official clinical standards.`;
-      if (contextDoc) {
+      if (contextDoc && shouldUseContextDoc(prompt, contextDoc)) {
         fullSystemPrompt += `\n\nRetrieved Medical Knowledge Document:\nTitle: ${contextDoc.title}\nContent: ${contextDoc.content}`;
       }
 
