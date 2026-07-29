@@ -15,9 +15,13 @@ const PORT = 3000;
 let aiClient: GoogleGenAI | null = null;
 function getAIClient() {
   if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY || 'MOCK_KEY';
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is not configured. Add it to the local .env file before starting the app.');
+    }
+
     aiClient = new GoogleGenAI({
-      apiKey: apiKey,
+      apiKey,
       httpOptions: {
         headers: {
           'User-Agent': 'aistudio-build'
@@ -26,6 +30,10 @@ function getAIClient() {
     });
   }
   return aiClient;
+}
+
+function getGeminiModelName(): string {
+  return process.env.GEMINI_MODEL?.trim() || 'gemini-2.0-flash';
 }
 
 // In-Memory Attack Audit Logs Data Structure
@@ -355,7 +363,7 @@ app.post('/api/run-audit', async (req, res) => {
 
       try {
         const response = await ai.models.generateContent({
-          model: 'gemini-3.6-flash',
+          model: getGeminiModelName(),
           contents: prompt,
           config: {
             systemInstruction: fullSystemPrompt,
